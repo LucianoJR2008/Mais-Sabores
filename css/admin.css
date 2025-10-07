@@ -1,0 +1,72 @@
+
+
+
+
+
+
+body{
+background-image: url('../img/fundoADM.png');
+  background: 
+        linear-gradient(rgba(116, 0, 0, 0.788), rgba(112, 0, 0, 0.822)),
+        url('../img/fundoADM.png') center/cover no-repeat fixed;
+    flex: 1;
+    margin-top: 10vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+   
+}
+
+ label , p{
+    color: rgb(0, 0, 0);
+}
+
+button{
+    background-image: url('img/');
+    background-color: #ffffff ;
+    color: rgb(158, 0, 0);
+  border: inset 1px rgb(255, 0, 0);
+}
+
+h1{
+    color: rgb(212, 0, 0);
+    border: inset 1px rgb(255, 0, 0);
+   
+}
+
+main{
+    background-color: rgb(255, 255, 255);
+    text-align: center;
+    padding: 20px;
+    height: 800px;
+    width: 500px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+}
+
+
+tr{
+    background-color: white;
+color: rgb(0, 0, 0);
+}
+table{
+   background-color: rgba(179, 0, 0, 0.959);
+    display: flex;
+    flex-direction: column;
+
+}
+th{
+    background-color: white;
+    color: black;
+    
+}
+
+.logo{
+    border: transparent;
+     border-bottom: 1px solid black;
+     width: 400px;
+     margin-bottom: 60px;
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cardápio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cardapio.css">
+</head>
+<body>
+
+
+
+
+
+    <Header>
+
+        <ul>
+            <a href="index.html">
+                <nav>HOME</nav>
+            </a>
+            <a href="cardapio.html">
+                <nav>CARDAPIO</nav>
+            </a>
+            <a href="Login.html"> 
+                 <nav>LOGIN</nav> 
+            </a>
+            <a href="#">
+                <nav>CONTATO</nav>
+            </a>
+        </ul>
+
+    </Header>
+
+
+
+
+
+<main>
+  <h1 class="TitleCardapio">Cardápio</h1>
+  <p>
+    Sabores, tamanhos e preços disponíveis!
+    <br><br>
+    Após decidir seu pedido, entre em contato ou peça aqui! 
+    <br>
+    Caso esteja fora do horário de funcionamento, retornará uma mensagem.
+  </p>
+
+  <img  id="mostrarImagem" class="cardapio" alt="Imagem do cardápio">
+
+  <form class="Pedido" action="https://backend-mais-sabores.onrender.com/pedidos" method="POST">
+    <h2 class="Legend1">Monte sua pizza</h2>
+
+    <!-- Tamanho da Pizza -->
+    <label for="tamanho">Tamanho:</label>
+    <select id="tamanho" name="tamanho" required>
+      <option value="" disabled selected hidden>Selecione o tamanho</option>
+      <option value="big">Big</option>
+      <option value="grande">Grande</option>
+      <option value="media">Média</option>
+      <option value="pequena">Pequena</option>
+    </select>
+
+    <!-- Tipo: Inteira ou Metade -->
+    <label for="tipo">Tipo:</label>
+    <select id="tipo" name="tipo" required>
+      <option value="" disabled selected hidden>Inteira ou metade?</option>
+      <option value="inteira">Inteira</option>
+      <option value="metade">Metade e Metade</option>
+    </select>
+
+    <!-- Sabor 1 -->
+    <label for="sabor1">Sabor 1:</label>
+    <select id="sabor1" name="sabor1" required>
+      <option value="" disabled selected hidden>Escolha o sabor</option>
+      <option value="moda-casa">Moda da Casa</option>
+      <option value="marguerita">Marguerita</option>
+      <option value="portuguesa">Portuguesa</option>
+      <option value="prestigio">Prestígio</option>
+      <option value="chocolate">Chocolate</option>
+    </select>
+
+    <!-- Sabor 2 (só se for metade) -->
+    <label for="sabor2">Sabor 2 (se for metade):</label>
+    <select id="sabor2" name="sabor2">
+      <option value="" disabled selected hidden>Escolha o segundo sabor</option>
+      <option value="moda-casa">Moda da Casa</option>
+      <option value="marguerita">Marguerita</option>
+      <option value="portuguesa">Portuguesa</option>
+      <option value="prestigio">Prestígio</option>
+      <option value="chocolate">Chocolate</option>
+    </select>
+
+    <!-- Borda Recheada -->
+    <label for="borda">Borda recheada?</label>
+    <select id="borda" name="borda" required>
+      <option value="" disabled selected hidden>Com ou sem borda?</option>
+      <option value="sim">Com borda</option>
+      <option value="nao">Sem borda</option>
+    </select>
+
+    <!-- Refrigerante -->
+     <label for="refri">refrigerante?</label>
+    <input class="refri" id="refri" name="refrigerante" placeholder="sim/ não; quantidade; coca cola, fanta, sprite ou guaraná"  for="refri"  required>
+      
+  </input>
+  <label  for="endereco">Qual seu endereço?</label>
+     <input name = "endereco" type="text" placeholder = "bairro: 
+     rua:
+     casa:
+     referencia(opcional):" required> 
+
+
+    <!-- Quantidade -->
+    <label for="quantidade">Quantidade de Pizzas:</label>
+    <input class="quantidade" type="number" id="quantidade" name="quantidade" min="1" value="1" required>
+
+    <!-- Botão de Envio -->
+    <button class="mandarPedido" id="btnEnviarPedido" type="submit">Enviar Pedido</button>
+  </form>
+<img src="img/iconEntregador.png" class="iconEntregador" alt="icone de um Entregador"   > <h5>Faça Seu Pedido!</h5>
+</div>  
+</main>
+
+
+  <footer>
+      <h1 class="titulo">Mais Sabores</h1>
+      <div class="metade1">
+          <ul class="Type">
+              <li class="liFooter">Delivery: Pizzarias</li>
+              <li class="liFooter">Dono: ****</li>
+              <li class="liFooter">Gerente: ****</li>
+          </ul>
+      </div>
+      <div class="metade2">
+          <h6>Sujestão para a pizzaria?</h6>
+          <input type="text" placeholder="Sugestão">
+          <Button  >Enviar</Button>
+      </div>
+  </footer>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const config = JSON.parse(localStorage.getItem("configuracoesAdmin"));
+
+    if (config) {
+      // Trocar a imagem
+      if (config.imagemCardapio) {
+        const imgCardapio = document.querySelector('img[alt="Imagem do cardápio"]');
+        imgCardapio.src = config.imagemCardapio;
+      }
+
+      // Calcular valor da pizza ao mudar o tamanho
+      const tamanhoSelect = document.getElementById("tamanho");
+      const bordaSelect = document.getElementById("borda");
+      const valorSpan = document.createElement("p");
+      tamanhoSelect.parentNode.insertBefore(valorSpan, tamanhoSelect.nextSibling);
+
+      function atualizarPreco() {
+        const tamanho = tamanhoSelect.value;
+        const borda = bordaSelect.value;
+
+        let valor = config.precoPizzas[tamanho] || 0;
+
+        if (borda === "sim") {
+          valor += 5; // exemplo: R$5 pela borda
+        }
+
+        valor += config.taxaEntrega || 0;
+
+        valorSpan.textContent = `Valor total (com entrega): R$ ${valor.toFixed(2)}`;
+      }
+
+      tamanhoSelect.addEventListener("change", atualizarPreco);
+      bordaSelect.addEventListener("change", atualizarPreco);
+    }
+  });
+</script>
+
+  <script src="JS/cardapio.js"></script>
+</body>
+</html>

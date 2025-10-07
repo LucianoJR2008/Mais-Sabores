@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status do Pedido</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .status { font-size: 1.5em; margin-top: 20px; }
+    .pendente { color: orange; }
+    .aceito { color: green; }
+    .cancelado { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Verifique seu pedido</h1>
+
+  <label for="pedidoId">Digite o ID do seu pedido:</label>
+  <input type="number" id="pedidoId" placeholder="Ex: 1">
+  <button onclick="verStatus()">Ver Status</button>
+
+  <div id="status" class="status"></div>
+
+  <script>
+    async function verStatus() {
+      const id = document.getElementById("pedidoId").value;
+      const statusDiv = document.getElementById("status");
+      statusDiv.textContent = "Carregando...";
+
+      if (!id) {
+        statusDiv.textContent = "Digite um ID válido!";
+        return;
+      }
+
+      try {
+        const resposta = await fetch(`https://backend-mais-sabores.onrender.com/pedidos`);
+        const pedidos = await resposta.json();
+        const pedido = pedidos.find(p => p.id == id);
+
+        if (!pedido) {
+          statusDiv.textContent = "Pedido não encontrado!";
+          return;
+        }
+
+        statusDiv.textContent = `Seu pedido está: ${pedido.status}`;
+        statusDiv.className = `status ${pedido.status}`;
+      } catch (err) {
+        console.error(err);
+        statusDiv.textContent = "Erro ao buscar o status. Tente novamente mais tarde.";
+      }
+    }
+  </script>
+</body>
+</html>
